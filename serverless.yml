@@ -56,8 +56,16 @@ functions:
   syncChargers:
     handler: functions/sync_chargers.handler
     timeout: 30
+    events:
+      - schedule: rate(1 hour)
     environment:
       OCM_API_KEY: ${env:OCM_API_KEY}
+  getChargers:
+    handler: functions/get_chargers.handler
+    events:
+      - httpApi:
+          path: /chargers
+          method: get
 
 # TODO: the AWS resources, as CloudFormation.
 #   - the DynamoDB table for the chargers, with a GSI for searching by town
