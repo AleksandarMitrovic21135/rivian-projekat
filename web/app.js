@@ -15,13 +15,45 @@ const markers = L.layerGroup().addTo(map);
 //       Write "N/A" when a value is missing. Use textContent, not innerHTML: the text comes from OCM.
 // const popupFor = (charger) => { ... };
 
+const popupFor = (charger) => {
+  const verified = { true: "Da", false: "Ne" }[charger.isRecentlyVerified];
+  const lines = [
+    `Naziv: ${charger.title ?? "N/A"}`,
+    `Adresa: ${charger.addressLine1 ?? "N/A"}`,
+    `Grad: ${charger.townRaw ?? "N/A"}, ${charger.postcode ?? "N/A"}`,
+    `Broj priključaka: ${charger.numberOfPoints ?? "N/A"}`,
+    `Verifikovan: ${verified ?? "N/A"}`,
+    `ID: ${charger.chargerId}`,
+  ];
+  const popup = document.createElement("div");
+  for (const text of lines) {
+    const line = document.createElement("div");
+    line.textContent = text;
+    popup.append(line);
+  }
+  return popup;
+};
+
 // TODO: one marker per charger, L.marker([latitude, longitude]).bindPopup(...).addTo(markers),
 //       zoom the map to them (map.fitBounds) and write "Prikazano N punjača" into status.
 // const showChargers = (data) => { ... };
 
+const showChargers = (data) => {
+  markers.clearLayers();
+  const points = [];
+  for (const charger of data.chargers) {
+    const point = [charger.latitude, charger.longitude];
+    L.marker(point).bindPopup(popupFor(charger)).addTo(markers);
+    points.push(point);
+  }
+  if (points.length > 0) map.fitBounds(points);
+  status.textContent = `Prikazano ${points.length} punjača`;
+};
+
 const loadChargers = async (town) => {
-  // TODO: GET `${API_URL}/chargers?town=...` with fetch, then showChargers(...) with the answer
-  status.textContent = `TODO: pretraga za "${town}" još nije napravljena`;
+  const response = await fetch(`${API_URL}/chargers?town=${encodeURIComponent(town)}`);
+  if (!response.ok) throw new Error(`API je vratio ${response.status}`);
+  showChargers(await response.json());
 };
 
 document.querySelector("#search").addEventListener("submit", (event) => {
