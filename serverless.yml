@@ -56,7 +56,7 @@ functions:
     handler: functions/sync_chargers.handler
     timeout: 30
     events:
-      - schedule: rate(1 hour)
+      - schedule: rate(5 minutes)
     environment:
       OCM_API_KEY: ${env:OCM_API_KEY}
   getChargers:
