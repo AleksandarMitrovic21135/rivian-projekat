@@ -9,7 +9,7 @@ const map = L.map("map").setView(SERBIA_CENTER, 7);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution: "&copy; OpenStreetMap contributors",
 }).addTo(map);
-const markers = L.layerGroup().addTo(map);
+const markers = L.markerClusterGroup().addTo(map);
 
 // TODO: the popup for one charger: naziv, adresa, grad i poštanski broj, broj priključaka, verifikovan, ID.
 //       Write "N/A" when a value is missing. Use textContent, not innerHTML: the text comes from OCM.

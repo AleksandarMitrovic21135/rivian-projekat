@@ -12,7 +12,7 @@ const showRoute = (data) => {
     const line = document.createElement("div");
     line.textContent = `Na ${charger.km}. km od polaska`;
     popup.append(line);
-    L.marker([charger.latitude, charger.longitude]).bindPopup(popup).addTo(routeLayer);
+    L.marker([charger.latitude, charger.longitude]).bindPopup(popup).addTo(markers);
   }
 
   map.fitBounds(road.getBounds());
